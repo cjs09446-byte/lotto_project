@@ -146,9 +146,7 @@ docker compose up --build
 
 ## 9. GitHub 링크
 
-아래 항목은 실제 GitHub 저장소 생성 후 수정한다.
-
-- GitHub Repository: `https://github.com/<username>/<repository-name>`
+- GitHub Repository: `https://github.com/cjs09446-byte/lotto_project.git`
 
 ## 10. AI 도구 사용 내역
 
