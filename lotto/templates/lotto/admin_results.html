@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>관리자 당첨 내역</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 960px; margin: 40px auto; line-height: 1.6; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #f5f5f5; }
+        .message { padding: 10px; margin: 10px 0; background: #eef8ee; border: 1px solid #b7ddb7; }
+    </style>
+</head>
+<body>
+    <h1>관리자 당첨 내역</h1>
+
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    <h2>추첨 회차</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>회차</th>
+                <th>당첨 번호</th>
+                <th>보너스</th>
+                <th>추첨일</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for guess in guesses %}
+                <tr>
+                    <td>{{ guess.round_num }}회</td>
+                    <td>{{ guess.winning_numbers }}</td>
+                    <td>{{ guess.bonus_number }}</td>
+                    <td>{{ guess.draw_date }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4">추첨 내역이 없습니다.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>판매 및 당첨 내역</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>구매자</th>
+                <th>번호</th>
+                <th>방식</th>
+                <th>회차</th>
+                <th>결과</th>
+                <th>구매일</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+                <tr>
+                    <td>{{ ticket.user_name }}</td>
+                    <td>{{ ticket.numbers }}</td>
+                    <td>{% if ticket.is_auto %}자동{% else %}수동{% endif %}</td>
+                    <td>{% if ticket.draw %}{{ ticket.draw.round_num }}회{% else %}추첨 전{% endif %}</td>
+                    <td>
+                        {% if ticket.draw %}
+                            {% if ticket.rank == 0 %}낙첨{% else %}{{ ticket.rank }}등{% endif %}
+                        {% else %}
+                            대기
+                        {% endif %}
+                    </td>
+                    <td>{{ ticket.created_at }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6">판매 내역이 없습니다.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><a href="{% url 'draw_lotto' %}">추첨 화면으로 이동</a></p>
+    <p><a href="{% url 'index' %}">메인으로 돌아가기</a></p>
+</body>
+</html>

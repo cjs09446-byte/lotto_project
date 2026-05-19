@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>관리자 추첨</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 640px; margin: 40px auto; line-height: 1.6; }
+        button { padding: 10px 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>관리자 추첨</h1>
+    {% if latest_guess %}
+        <p>최근 회차: {{ latest_guess.round_num }}회</p>
+        <p>최근 당첨 번호: {{ latest_guess.winning_numbers }} / 보너스 {{ latest_guess.bonus_number }}</p>
+    {% endif %}
+    <p>이번 추첨 대상 구매 건수: {{ undrawn_count }}건</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">새 회차 추첨하기</button>
+    </form>
+
+    <p><a href="{% url 'admin_results' %}">당첨 내역 확인</a></p>
+    <p><a href="{% url 'index' %}">메인으로 돌아가기</a></p>
+</body>
+</html>

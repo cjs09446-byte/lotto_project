@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>복권 구매</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 560px; margin: 40px auto; line-height: 1.6; }
+        label { display: block; margin-top: 16px; font-weight: bold; }
+        input { width: 100%; padding: 10px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 10px 16px; width: 100%; cursor: pointer; }
+        .error { padding: 10px; margin: 10px 0; background: #fff0f0; border: 1px solid #e1aaaa; }
+    </style>
+</head>
+<body>
+    <h1>복권 구매</h1>
+
+    {% for message in messages %}
+        <div class="error">{{ message }}</div>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <label for="user_name">구매자 이름</label>
+        <input id="user_name" type="text" name="user_name" required>
+
+        <label for="manual_numbers">수동 번호</label>
+        <input
+            id="manual_numbers"
+            type="text"
+            name="manual_numbers"
+            placeholder="예: 1, 5, 12, 24, 35, 42">
+        <p>비워두면 자동으로 6개 번호가 생성됩니다.</p>
+
+        <button type="submit">구매하기</button>
+    </form>
+
+    <p><a href="{% url 'index' %}">메인으로 돌아가기</a></p>
+</body>
+</html>
