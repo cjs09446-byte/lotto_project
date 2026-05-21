@@ -11,5 +11,5 @@ class TicketAdmin(admin.ModelAdmin):
 
 @admin.register(Guess)
 class GuessAdmin(admin.ModelAdmin):
-    list_display = ("round_num", "winning_numbers", "bonus_number", "draw_date")
+    list_display = ("round_num", "winning_numbers", "draw_date")
     ordering = ("-round_num",)

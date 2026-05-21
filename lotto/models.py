@@ -7,11 +7,10 @@ from django.utils import timezone
 class Guess(models.Model):
     round_num = models.IntegerField(unique=True)
     winning_numbers = models.CharField(max_length=100)
-    bonus_number = models.IntegerField()
     draw_date = models.DateTimeField(default=timezone.now)
 
     def __str__(self):
-        return f"{self.round_num}회 당첨번호"
+        return f"{self.round_num}회 추첨 결과"
 
     @staticmethod
     def next_round_number():
@@ -20,13 +19,10 @@ class Guess(models.Model):
 
     @classmethod
     def create_draw(cls):
-        numbers = random.sample(range(1, 46), 7)
-        winning_numbers = sorted(numbers[:6])
-        bonus_number = numbers[6]
+        winning_numbers = Ticket.generate_number_list()
         return cls.objects.create(
             round_num=cls.next_round_number(),
             winning_numbers=Ticket.format_numbers(winning_numbers),
-            bonus_number=bonus_number,
         )
 
     def number_list(self):
@@ -87,19 +83,12 @@ class Ticket(models.Model):
         return self.parse_numbers(self.numbers)
 
     def evaluate_rank(self, guess):
-        ticket_numbers = set(self.number_list())
-        winning_numbers = set(guess.number_list())
-        match_count = len(ticket_numbers & winning_numbers)
-        has_bonus = guess.bonus_number in ticket_numbers
+        match_count = len(set(self.number_list()) & set(guess.number_list()))
 
         if match_count == 6:
             return 1
-        if match_count == 5 and has_bonus:
-            return 2
         if match_count == 5:
-            return 3
+            return 2
         if match_count == 4:
-            return 4
-        if match_count == 3:
-            return 5
+            return 3
         return 0

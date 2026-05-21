@@ -13,25 +13,25 @@ class TicketModelTests(TestCase):
         with self.assertRaises(ValueError):
             Ticket.validate_number_list([1, 2, 3, 4, 5, 46])
 
-    def test_rank_evaluation(self):
+    def test_rank_evaluation_uses_simple_three_rank_rule(self):
         guess = Guess.objects.create(
             round_num=1,
             winning_numbers="1, 2, 3, 4, 5, 6",
-            bonus_number=7,
         )
         first = Ticket.objects.create(user_name="first", numbers="1, 2, 3, 4, 5, 6")
         second = Ticket.objects.create(user_name="second", numbers="1, 2, 3, 4, 5, 7")
-        fifth = Ticket.objects.create(user_name="fifth", numbers="1, 2, 3, 10, 11, 12")
+        third = Ticket.objects.create(user_name="third", numbers="1, 2, 3, 4, 10, 11")
+        loser = Ticket.objects.create(user_name="loser", numbers="1, 2, 3, 10, 11, 12")
 
         self.assertEqual(first.evaluate_rank(guess), 1)
         self.assertEqual(second.evaluate_rank(guess), 2)
-        self.assertEqual(fifth.evaluate_rank(guess), 5)
+        self.assertEqual(third.evaluate_rank(guess), 3)
+        self.assertEqual(loser.evaluate_rank(guess), 0)
 
     def test_draw_evaluates_undrawn_tickets(self):
         guess = Guess.objects.create(
             round_num=1,
             winning_numbers="1, 2, 3, 4, 5, 6",
-            bonus_number=7,
         )
         ticket = Ticket.objects.create(user_name="buyer", numbers="1, 2, 3, 4, 5, 6")
 

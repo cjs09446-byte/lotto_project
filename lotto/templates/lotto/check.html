@@ -17,7 +17,7 @@
 
         {% if ticket.draw %}
             <p>추첨 회차: {{ ticket.draw.round_num }}회</p>
-            <p>당첨 번호: {{ ticket.draw.winning_numbers }} / 보너스 {{ ticket.draw.bonus_number }}</p>
+            <p>당첨 번호: {{ ticket.draw.winning_numbers }}</p>
             <p>결과:
                 {% if ticket.rank == 0 %}
                     낙첨

@@ -12,7 +12,7 @@
     <h1>관리자 추첨</h1>
     {% if latest_guess %}
         <p>최근 회차: {{ latest_guess.round_num }}회</p>
-        <p>최근 당첨 번호: {{ latest_guess.winning_numbers }} / 보너스 {{ latest_guess.bonus_number }}</p>
+        <p>최근 당첨 번호: {{ latest_guess.winning_numbers }}</p>
     {% endif %}
     <p>이번 추첨 대상 구매 건수: {{ undrawn_count }}건</p>
 

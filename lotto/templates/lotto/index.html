@@ -26,11 +26,7 @@
 
     {% if latest_guess %}
         <h2>최근 추첨 결과</h2>
-        <p>
-            {{ latest_guess.round_num }}회:
-            {{ latest_guess.winning_numbers }}
-            / 보너스 {{ latest_guess.bonus_number }}
-        </p>
+        <p>{{ latest_guess.round_num }}회: {{ latest_guess.winning_numbers }}</p>
     {% endif %}
 
     <h2>최근 구매 내역</h2>
